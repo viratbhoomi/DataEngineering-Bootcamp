@@ -1,0 +1,2 @@
+      2 ERROR Database failed
+      2 ERROR Disk full

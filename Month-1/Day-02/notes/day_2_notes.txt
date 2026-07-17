@@ -1,0 +1,1641 @@
+Month-1 Day-02 Linux Data Processing Commands
+Objective
+
+In Day-02 we learn Linux commands used by Data Engineers for:
+
+Reading datasets
+Filtering data
+Extracting columns
+Sorting records
+Removing duplicates
+Cleaning text
+Combining files
+Automating file processing
+
+These commands are the foundation of:
+
+ETL pipelines
+Log processing
+Data cleaning
+Batch processing
+Shell scripting
+1. grep Command
+Introduction
+
+grep is one of the most commonly used Linux commands.
+
+It is used to:
+
+Search text inside files
+Filter required records
+Find errors in logs
+Extract matching lines from datasets
+
+Example dataset:
+
+employees.csv
+
+id,name,department,salary
+1,Alice,IT,75000
+2,Bob,HR,55000
+3,Charlie,IT,82000
+4,David,Finance,68000
+5,Eva,Marketing,60000
+Basic grep Syntax
+grep pattern filename
+
+Example:
+
+grep IT employees.csv
+
+Output:
+
+1,Alice,IT,75000
+3,Charlie,IT,82000
+
+Explanation:
+
+Linux searches every line in the file.
+
+If a line contains:
+
+IT
+
+it prints that complete line.
+
+grep Options
+1. grep -n
+Purpose
+
+Display matching lines with line numbers.
+
+Syntax:
+
+grep -n pattern filename
+
+Example:
+
+grep -n IT employees.csv
+
+Output:
+
+2:1,Alice,IT,75000
+4:3,Charlie,IT,82000
+
+Explanation:
+
+2:
+
+means the matching record is in line number 2.
+
+Data Engineering Use:
+
+Finding the exact location of bad records.
+
+Example:
+
+A CSV file has:
+
+500000 records
+
+and one row has an error.
+
+grep -n tells where it exists.
+
+2. grep -c
+Purpose
+
+Count matching lines.
+
+Syntax:
+
+grep -c pattern filename
+
+Example:
+
+grep -c IT employees.csv
+
+Output:
+
+2
+
+Meaning:
+
+Two records contain IT.
+
+3. grep -i
+Purpose
+
+Ignore uppercase and lowercase differences.
+
+Example:
+
+grep error app.log
+
+Only finds:
+
+error
+
+But:
+
+grep -i error app.log
+
+Finds:
+
+ERROR
+Error
+error
+
+Data Engineering Use:
+
+Log files may contain different formats:
+
+ERROR Database failed
+error Database failed
+Error Database failed
+4. grep -v
+Purpose
+
+Reverse matching.
+
+It displays lines that do NOT contain the pattern.
+
+Example:
+
+grep -v IT employees.csv
+
+Output:
+
+id,name,department,salary
+2,Bob,HR,55000
+4,David,Finance,68000
+5,Eva,Marketing,60000
+
+Meaning:
+
+Show employees who are not in IT.
+
+grep with Pipes
+
+Linux commands can be connected using:
+
+|
+
+Example:
+
+cat app.log | grep ERROR
+
+Flow:
+
+app.log
+   |
+   |
+  cat
+   |
+   |
+ grep ERROR
+   |
+   |
+ERROR records
+Real Data Engineering Example
+
+Application log:
+
+INFO Server started
+ERROR Database failed
+INFO User login
+ERROR Disk full
+
+Command:
+
+grep ERROR app.log
+
+Output:
+
+ERROR Database failed
+ERROR Disk full
+
+This is the first step of log analysis.
+
+Important grep Notes
+grep searches rows, not columns
+
+Example:
+
+grep IT employees.csv
+
+It searches the entire row.
+
+It does not understand:
+
+department column
+
+For columns we use:
+
+cut
+Interview Questions - grep
+Q1: What is grep?
+
+Answer:
+
+grep is a Linux command used to search and filter text patterns from files.
+
+Q2: Difference between grep and cut?
+
+Answer:
+
+grep → filters rows
+cut  → extracts columns
+
+Example:
+
+Find IT employees:
+
+grep IT employees.csv
+
+Extract department column:
+
+cut -d',' -f3 employees.csv
+2. cut Command
+Introduction
+
+cut is used to extract specific columns from text files.
+
+Commonly used with:
+
+CSV files
+Log files
+Delimited files
+
+Example:
+
+employees.csv
+
+id,name,department,salary
+1,Alice,IT,75000
+2,Bob,HR,55000
+
+Columns:
+
+1 → id
+2 → name
+3 → department
+4 → salary
+cut Syntax
+cut option filename
+
+Basic format:
+
+cut -d'delimiter' -f field_number filename
+
+Example:
+
+cut -d',' -f2 employees.csv
+
+Output:
+
+name
+Alice
+Bob 
+
+cut Command (Continued)
+Understanding -d
+
+-d represents delimiter.
+
+A delimiter is a character that separates columns.
+
+Example CSV:
+
+id,name,department,salary
+1,Alice,IT,75000
+2,Bob,HR,55000
+
+Here:
+
+,
+
+is the delimiter.
+
+So:
+
+cut -d',' filename
+
+means:
+
+Treat comma as the column separator.
+
+Understanding -f
+
+-f represents field.
+
+A field means a column.
+
+Example:
+
+id,name,department,salary
+
+Field numbers:
+
+Field 1 → id
+Field 2 → name
+Field 3 → department
+Field 4 → salary
+Extract First Column
+
+Command:
+
+cut -d',' -f1 data/employees.csv
+
+Output:
+
+id
+1
+2
+3
+4
+5
+
+Explanation:
+
+-f1 means:
+
+Print only column number 1
+
+Extract Employee Names
+
+Command:
+
+cut -d',' -f2 data/employees.csv
+
+Output:
+
+name
+Alice
+Bob
+Charlie
+David
+Eva
+Extract Department Column
+
+Command:
+
+cut -d',' -f3 data/employees.csv
+
+Output:
+
+department
+IT
+HR
+IT
+Finance
+Marketing
+Extract Salary Column
+
+Command:
+
+cut -d',' -f4 data/employees.csv
+
+Output:
+
+salary
+75000
+55000
+82000
+68000
+60000
+Extract Multiple Columns
+
+We can provide multiple fields.
+
+Example:
+
+cut -d',' -f2,4 data/employees.csv
+
+Output:
+
+name,salary
+Alice,75000
+Bob,55000
+Charlie,82000
+David,68000
+Eva,60000
+
+Meaning:
+
+-f2 → name column
+
+-f4 → salary column
+Extract Range of Columns
+
+Example:
+
+cut -d',' -f1-3 data/employees.csv
+
+Output:
+
+id,name,department
+1,Alice,IT
+2,Bob,HR
+3,Charlie,IT
+
+Meaning:
+
+1-3 means:
+
+start from column 1
+end at column 3
+Removing CSV Header
+
+Most data processing requires removing headers.
+
+Example:
+
+File:
+
+id,name,department,salary
+1,Alice,IT,75000
+2,Bob,HR,55000
+
+Header:
+
+id,name,department,salary
+
+is not actual data.
+
+Use:
+
+tail -n +2 data/employees.csv
+
+Output:
+
+1,Alice,IT,75000
+2,Bob,HR,55000
+
+Explanation:
+
+tail -n +2
+
+means:
+
+Start displaying from line number 2.
+
+Combine with cut:
+
+tail -n +2 data/employees.csv | cut -d',' -f2
+
+Output:
+
+Alice
+Bob
+Charlie
+David
+Eva
+
+Flow:
+
+employees.csv
+
+      |
+      v
+
+tail -n +2
+
+(remove header)
+
+      |
+      v
+
+cut -d',' -f2
+
+(select names)
+
+      |
+      v
+
+Employee names
+Data Engineering Example
+
+Suppose a company receives:
+
+customers.csv
+transactions.csv
+employees.csv
+
+A Data Engineer may need only required columns.
+
+Example:
+
+Extract customer IDs:
+
+cut -d',' -f1 customers.csv
+
+Extract transaction amount:
+
+cut -d',' -f4 transactions.csv
+
+This is called:
+
+Column Projection
+Important cut Limitations
+
+cut works with fixed delimiters.
+
+Example:
+
+Works:
+
+Alice,IT,75000
+
+because delimiter is:
+
+,
+
+Problem:
+
+Alice    IT    75000
+
+Spaces are inconsistent.
+
+For this we use:
+
+awk
+
+which we will learn later.
+
+Interview Questions - cut
+Q1: What does cut do?
+
+Answer:
+
+cut extracts specific columns or fields from text files.
+
+Q2: Difference between grep and cut?
+
+Answer:
+
+grep → searches rows
+
+cut → extracts columns
+
+Example:
+
+Find IT employees:
+
+grep IT employees.csv
+
+Extract salary column:
+
+cut -d',' -f4 employees.csv
+3. sort Command
+Introduction
+
+sort arranges data in a specific order.
+
+It can sort:
+
+Text
+Numbers
+Columns
+Files
+
+Syntax:
+
+sort filename
+Basic Sorting
+
+Create:
+
+names.txt
+
+Contents:
+
+Charlie
+Alice
+Bob
+David
+
+Command:
+
+sort names.txt
+
+Output:
+
+Alice
+Bob
+Charlie
+David
+How Default sort Works
+
+Important:
+
+Default sorting is:
+
+lexicographical order
+
+Meaning:
+
+Computer compares characters, not numerical values.
+
+Example:
+
+File:
+
+100
+20
+3
+35
+7
+
+Command:
+
+sort numbers.txt
+
+Output:
+
+100
+20
+3
+35
+7
+
+Why?
+
+Because it compares:
+
+1
+2
+3
+3
+7
+
+as text.
+
+Numeric Sorting
+
+To sort numbers correctly:
+
+Use:
+
+sort -n numbers.txt
+
+Output:
+
+3
+7
+20
+35
+100
+
+-n means:
+
+numeric sorting
+Reverse Sorting
+
+Option:
+
+-r
+
+means:
+
+reverse
+
+Example:
+
+sort -r names.txt
+
+Output:
+
+David
+Charlie
+Bob
+Alice
+Numeric Reverse Sorting
+
+Command:
+
+sort -nr numbers.txt
+
+Output:
+
+100
+35
+20
+7
+3
+
+Meaning:
+
+-n → numerical
+
+-r → reverse
+Sorting CSV Files
+
+Example:
+
+employees.csv
+
+id,name,department,salary
+1,Alice,IT,75000
+2,Bob,HR,55000
+3,Charlie,IT,82000
+
+We want highest salary first.
+
+Command:
+
+sort -t',' -k4 -nr data/employees.csv
+Understanding Options
+-t
+
+Defines delimiter.
+
+Example:
+
+-t','
+
+Means:
+
+CSV uses comma separator.
+
+-k
+
+Defines sorting column.
+
+Example:
+
+-k4
+
+Means:
+
+Sort using column 4.
+
+Column 4:
+
+salary
+-n
+
+Numeric sorting.
+
+Without -n:
+
+90000
+100000
+
+may sort incorrectly.
+
+-r
+
+Descending order.
+
+Complete command:
+
+sort -t',' -k4 -nr employees.csv
+
+Means:
+
+Use comma delimiter
+
+Sort by column 4
+
+Treat as numbers
+
+Reverse order
+Data Engineering Use Case
+
+Example:
+
+Find highest-selling products:
+
+sales.csv
+
+Sort by amount:
+
+sort -t',' -k3 -nr sales.csv
+
+Output:
+
+Laptop,90000
+Laptop,85000
+Monitor,18000
+Important sort Notes
+Sorting text
+
+Use:
+
+sort file.txt
+Sorting numbers
+
+Use:
+
+sort -n file.txt
+Sorting descending numbers
+
+Use:
+
+sort -nr file.txt
+Interview Questions - sort
+Q1: Why does sort 100 20 3 incorrectly?
+
+Answer:
+
+Because default sort compares text characters, not numeric values.
+
+Q2: How do you sort salary column in CSV?
+
+Answer:
+
+sort -t',' -k4 -nr employees.csv
+Q3: What does -k mean?
+
+Answer:
+
+-k specifies the field/column used for sorting.
+
+4. uniq Command
+Introduction
+
+uniq is used to:
+
+Remove duplicate lines
+Count duplicate occurrences
+
+Syntax:
+
+uniq filename
+Important Rule
+
+uniq only removes adjacent duplicates.
+
+Example:
+
+File:
+
+Apple
+Apple
+Orange
+Orange
+
+Command:
+
+uniq fruits.txt
+
+Output:
+
+Apple
+Orange
+
+But:
+
+File:
+
+Apple
+Orange
+Apple
+
+Command:
+
+uniq fruits.txt
+
+Output:
+
+Apple
+Orange
+Apple
+
+Why?
+
+Because duplicates are not next to each other.
+
+Correct Way
+
+Use:
+
+sort file.txt | uniq
+
+Process:
+
+Original data
+
+Apple
+Orange
+Apple
+
+
+        |
+        v
+
+sort
+
+
+Apple
+Apple
+Orange
+
+
+        |
+        v
+
+uniq
+
+
+Apple
+Orange
+Counting Duplicates
+
+Option:
+
+-c
+
+Example:
+
+sort names.txt | uniq -c
+
+Output:
+
+2 Alice
+3 Bob
+1 Charlie
+
+Meaning:
+
+Alice appears 2 times
+
+Bob appears 3 times
+
+Charlie appears 1 time
+
+uniq Command (Continued)
+uniq -d
+Purpose
+
+Display only duplicate lines.
+
+Syntax:
+
+uniq -d filename
+
+Example:
+
+Input:
+
+Alice
+Bob
+Alice
+Charlie
+Bob
+Bob
+
+First sort:
+
+sort names.txt
+
+Output:
+
+Alice
+Alice
+Bob
+Bob
+Bob
+Charlie
+
+Now:
+
+sort names.txt | uniq -d
+
+Output:
+
+Alice
+Bob
+
+Explanation:
+
+Only values appearing more than once are displayed.
+
+uniq -u
+Purpose
+
+Display only unique lines.
+
+Syntax:
+
+uniq -u filename
+
+Example:
+
+Input after sorting:
+
+Alice
+Alice
+Bob
+Bob
+Bob
+Charlie
+
+Command:
+
+sort names.txt | uniq -u
+
+Output:
+
+Charlie
+
+Meaning:
+
+Only values appearing once are displayed.
+
+uniq Options Summary
+Command	Purpose
+uniq	Remove adjacent duplicates
+uniq -c	Count occurrences
+uniq -d	Show duplicates only
+uniq -u	Show unique values only
+Data Engineering Example: Duplicate Records
+
+Imagine customer data:
+
+id,name
+1,Alice
+2,Bob
+1,Alice
+3,Charlie
+
+Find duplicate IDs:
+
+cut -d',' -f1 customers.csv | sort | uniq -d
+
+Output:
+
+1
+
+Meaning:
+
+Customer ID 1 is duplicated.
+
+5. tee Command
+Introduction
+
+tee is used when we want to:
+
+Display command output on terminal
+Save the same output into a file
+
+Syntax:
+
+command | tee filename
+Normal Redirection Problem
+
+Example:
+
+ls > files.txt
+
+The output goes only into the file.
+
+Terminal shows nothing.
+
+Flow:
+
+ls
+ |
+ v
+files.txt
+Using tee
+
+Command:
+
+ls | tee files.txt
+
+Flow:
+
+             Terminal
+                ^
+                |
+ls ------------ tee
+                |
+                v
+            files.txt
+
+Output appears on:
+
+Terminal
+File
+Example
+
+Command:
+
+echo "Data Engineering" | tee output.txt
+
+Terminal:
+
+Data Engineering
+
+File:
+
+cat output.txt
+
+Output:
+
+Data Engineering
+tee -a (Append Mode)
+
+Default tee:
+
+command | tee file.txt
+
+Overwrites the file.
+
+Example:
+
+First:
+
+echo Linux | tee data.txt
+
+File:
+
+Linux
+
+Second:
+
+echo Python | tee data.txt
+
+File becomes:
+
+Python
+
+Linux is removed.
+
+Use append:
+
+echo Python | tee -a data.txt
+
+File:
+
+Linux
+Python
+Data Engineering Example
+
+Running an ETL script:
+
+python pipeline.py | tee pipeline.log
+
+Benefits:
+
+You can:
+
+Watch execution
+Save logs
+Debug failures
+6. tr Command
+Introduction
+
+tr means:
+
+translate
+
+It is used for:
+
+Replacing characters
+Changing case
+Removing characters
+Compressing repeated characters
+
+Syntax:
+
+tr [options] SET1 SET2
+Important
+
+tr reads from standard input.
+
+Example:
+
+Correct:
+
+echo "hello" | tr 'a-z' 'A-Z'
+
+Incorrect:
+
+tr file.txt
+
+For files use:
+
+tr 'a-z' 'A-Z' < file.txt
+Convert Lowercase to Uppercase
+
+Command:
+
+echo "data engineering" | tr 'a-z' 'A-Z'
+
+Output:
+
+DATA ENGINEERING
+
+Explanation:
+
+Characters:
+
+a → A
+b → B
+c → C
+...
+Convert Uppercase to Lowercase
+
+Command:
+
+echo "LINUX" | tr 'A-Z' 'a-z'
+
+Output:
+
+linux
+Replace Characters
+
+Example:
+
+Replace spaces with underscore.
+
+Command:
+
+echo "data engineering" | tr ' ' '_'
+
+Output:
+
+data_engineering
+Replace CSV Delimiter
+
+Input:
+
+Alice,IT,75000
+
+Command:
+
+echo "Alice,IT,75000" | tr ',' '|'
+
+Output:
+
+Alice|IT|75000
+
+Data Engineering use:
+
+Convert file formats.
+
+tr -d
+Delete characters
+
+Syntax:
+
+tr -d characters
+
+Example:
+
+echo "abc123xyz" | tr -d '0-9'
+
+Output:
+
+abcxyz
+
+Numbers are removed.
+
+tr -s
+Squeeze repeated characters
+
+It compresses repeated characters into one.
+
+Example:
+
+Input:
+
+Hello     Linux
+
+Command:
+
+echo "Hello     Linux" | tr -s ' '
+
+Output:
+
+Hello Linux
+
+Multiple spaces become one space.
+
+Data Engineering Example
+
+Cleaning raw data:
+
+Before:
+
+John     IT     75000
+
+After:
+
+John IT 75000
+
+Command:
+
+tr -s ' ' < employee.txt
+7. paste Command
+Introduction
+
+paste combines files horizontally.
+
+Think of joining columns in Excel.
+
+Example:
+
+names.txt
+
+Alice
+Bob
+Charlie
+
+salary.txt
+
+75000
+55000
+82000
+
+Command:
+
+paste names.txt salary.txt
+
+Output:
+
+Alice    75000
+Bob      55000
+Charlie  82000
+paste -d
+Change delimiter
+
+Default:
+
+TAB
+
+CSV requires comma.
+
+Command:
+
+paste -d',' names.txt salary.txt
+
+Output:
+
+Alice,75000
+Bob,55000
+Charlie,82000
+Combining Multiple Files
+
+Example:
+
+names.txt
+
+Alice
+Bob
+
+department.txt
+
+IT
+HR
+
+salary.txt
+
+75000
+55000
+
+Command:
+
+paste -d',' names.txt department.txt salary.txt
+
+Output:
+
+Alice,IT,75000
+Bob,HR,55000
+paste -s
+Serial Mode
+
+Normal paste:
+
+Column joining
+
+paste -s:
+
+Row joining
+
+Example:
+
+Input:
+
+Linux
+Python
+SQL
+
+Command:
+
+paste -s languages.txt
+
+Output:
+
+Linux Python SQL
+Data Engineering Example
+
+Combining separate source files:
+
+customer_names.txt
+
+customer_email.txt
+
+Command:
+
+paste -d',' customer_names.txt customer_email.txt
+
+Creates:
+
+customer.csv
+8. xargs Command
+Introduction
+
+xargs takes output from one command and passes it as input to another command.
+
+Syntax:
+
+command1 | xargs command2
+Basic Example
+
+Command:
+
+echo "file.txt" | xargs ls -l
+
+How Linux executes:
+
+First:
+
+echo "file.txt"
+
+Output:
+
+file.txt
+
+xargs converts it:
+
+ls -l file.txt
+find + xargs
+
+Find CSV files:
+
+find data -name "*.csv"
+
+Output:
+
+data/employees.csv
+data/sales.csv
+
+Process them:
+
+find data -name "*.csv" | xargs wc -l
+
+Equivalent:
+
+wc -l data/employees.csv data/sales.csv
+
+Output:
+
+6 data/employees.csv
+6 data/sales.csv
+12 total
+xargs -n
+
+Controls number of arguments.
+
+Example:
+
+echo "a b c" | xargs -n 1 echo
+
+Output:
+
+a
+b
+c
+
+Meaning:
+
+One argument at a time.
+
+Command:
+
+echo "a b c" | xargs -n 3 echo
+
+Output:
+
+a b c
+
+Meaning:
+
+Three arguments together.
+
+Real Data Engineering Example
+
+Suppose:
+
+raw_data/
+
+jan.csv
+feb.csv
+mar.csv
+
+Run:
+
+find raw_data -name "*.csv" | xargs python clean.py
+
+Linux executes:
+
+python clean.py jan.csv
+
+python clean.py feb.csv
+
+python clean.py mar.csv
+
+Automatically.
+
+Complete Day-02 ETL Pipeline Example
+
+Scenario:
+
+Application log:
+
+INFO Server started
+ERROR Database failed
+ERROR Database failed
+ERROR Disk full
+WARNING Memory high
+ERROR Disk full
+
+Goal:
+
+Find error frequency.
+
+Command:
+
+grep ERROR app.log | sort | uniq -c | tee output/error_report.txt
+
+Pipeline:
+
+app.log
+
+   |
+   v
+
+grep ERROR
+
+(Filter errors)
+
+   |
+   v
+
+sort
+
+(Group same errors)
+
+   |
+   v
+
+uniq -c
+
+(Count occurrences)
+
+   |
+   v
+
+tee
+
+(Display + save)
+
+Output:
+
+2 ERROR Database failed
+2 ERROR Disk full
+Day-02 Final Summary
+
+Commands learned:
+
+Command	Purpose
+grep	Search and filter rows
+cut	Extract columns
+sort	Arrange data
+uniq	Remove/count duplicates
+tee	Display and save output
+tr	Clean and transform text
+paste	Combine files
+xargs	Automate command execution
+Day-02 Skills Achieved
+
+After completing Day-02, you can:
+
+✅ Analyze log files
+✅ Extract CSV columns
+✅ Clean raw text data
+✅ Remove duplicate records
+✅ Count data occurrences
+✅ Combine datasets
+✅ Automate file processing
+
+These commands are the foundation for:
+
+Bash scripting
+Linux ETL jobs
+Data pipelines
+Apache Spark workflows

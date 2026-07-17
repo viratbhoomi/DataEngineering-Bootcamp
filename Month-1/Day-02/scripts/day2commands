@@ -1,0 +1,444 @@
+#!/usr/bin/env/ bash
+
+# grep examples
+grep IT data/employees.csv
+grep -n IT data/employees.csv
+grep -c IT data/employees.csv
+
+
+# cut examples
+cut -d',' -f2 data/employees.csv
+cut -d',' -f2,4 data/employees.csv
+tail -n +2 data/employees.csv | cut -d',' -f2
+
+
+# sort examples
+sort data/names.txt
+sort -r data/names.txt
+sort -n data/numbers.txt
+sort -t',' -k4 -n data/employees.csv
+
+
+# uniq examples
+sort data/names.txt | uniq
+sort data/names.txt | uniq -c
+
+
+# tee examples
+echo "Linux" | tee output/linux.txt
+echo "Python" | tee -a output/languages.txt
+
+
+# tr examples
+echo "data engineering" | tr 'a-z' 'A-Z'
+echo "Hello Linux" | tr ' ' '_'
+echo "abc123xyz" | tr -d '0-9'
+echo "hello     world" | tr -s ' '
+
+
+# paste examples
+paste data/names.txt data/salaries.txt
+paste -d',' data/names.txt data/salaries.txt
+paste -s data/names.txt
+
+
+# xargs examples
+echo "file.txt" | xargs ls -l
+find data -name "*.csv" | xargs wc -l
+echo "a b c" | xargs -n 1 echo
+
+
+
+############################################################
+# Month-1 Day-02 Linux Data Processing Commands
+# Data Engineering Bootcamp
+#
+# Topics:
+# grep
+# cut
+# tail
+# sort
+# uniq
+# tee
+# tr
+# paste
+# xargs
+############################################################
+
+
+############################################################
+# 1. GREP COMMAND
+############################################################
+
+echo "========== GREP COMMANDS =========="
+
+
+# Search IT department employees
+grep IT data/employees.csv
+
+
+# Search Laptop products in sales file
+grep Laptop data/sales.csv
+
+
+# Display matching lines with line numbers
+grep -n IT data/employees.csv
+
+
+# Count matching records
+grep -c IT data/employees.csv
+
+
+# Case insensitive search
+grep -i error data/app.log
+
+
+# Display lines which do not contain IT
+grep -v IT data/employees.csv
+
+
+
+############################################################
+# 2. HEAD AND TAIL COMMANDS
+############################################################
+
+echo "========== HEAD AND TAIL =========="
+
+
+# Display first 3 lines
+head -n 3 data/sales.csv
+
+
+# Display last 2 lines
+tail -n 2 data/sales.csv
+
+
+# Remove CSV header
+tail -n +2 data/employees.csv
+
+
+
+############################################################
+# 3. CUT COMMAND
+############################################################
+
+echo "========== CUT COMMANDS =========="
+
+
+# Extract column 1
+cut -d',' -f1 data/employees.csv
+
+
+# Extract column 2
+cut -d',' -f2 data/employees.csv
+
+
+# Extract column 3
+cut -d',' -f3 data/employees.csv
+
+
+# Extract column 4
+cut -d',' -f4 data/employees.csv
+
+
+
+# Extract employee name and salary
+cut -d',' -f2,4 data/employees.csv
+
+
+# Extract ID and department
+cut -d',' -f1,3 data/employees.csv
+
+
+# Extract first three columns
+cut -d',' -f1-3 data/employees.csv
+
+
+# Extract columns 2 to 4
+cut -d',' -f2-4 data/employees.csv
+
+
+
+# Remove header and extract department
+
+tail -n +2 data/employees.csv | cut -d',' -f3
+
+
+# Remove header and extract salary
+
+tail -n +2 data/employees.csv | cut -d',' -f4
+
+
+# Remove header and extract ID and Department
+
+tail -n +2 data/employees.csv | cut -d',' -f1,3
+
+
+
+############################################################
+# 4. SORT COMMAND
+############################################################
+
+echo "========== SORT COMMANDS =========="
+
+
+# Alphabetical sorting
+
+sort data/names.txt
+
+
+# Reverse alphabetical sorting
+
+sort -r data/names.txt
+
+
+# Numeric sorting
+
+sort -n data/numbers.txt
+
+
+# Numeric reverse sorting
+
+sort -nr data/numbers.txt
+
+
+
+# Sort CSV using delimiter
+# Sort using salary column
+# Numeric sorting
+
+sort -t',' -k4 -n data/employees.csv
+
+
+
+# Sort salary highest first
+
+sort -t',' -k4 -nr data/employees.csv
+
+
+
+# Sort departments alphabetically
+
+sort -t',' -k3 data/employees.csv
+
+
+
+############################################################
+# 5. SORT + OUTPUT REDIRECTION
+############################################################
+
+echo "========== SORT OUTPUT =========="
+
+
+# Store sorted names
+
+sort data/names.txt > output/sorted_names.txt
+
+
+
+# Reverse sorted names into file
+
+sort -r data/names.txt > output/reverse_names.txt
+
+
+
+############################################################
+# 6. UNIQ COMMAND
+############################################################
+
+echo "========== UNIQ COMMANDS =========="
+
+
+# Remove duplicates
+# Note: Data should be sorted first
+
+sort data/names.txt | uniq
+
+
+
+# Count duplicates
+
+sort data/names.txt | uniq -c
+
+
+
+# Display only duplicate values
+
+sort data/names.txt | uniq -d
+
+
+
+# Display only unique values
+
+sort data/names.txt | uniq -u
+
+
+
+############################################################
+# 7. TEE COMMAND
+############################################################
+
+echo "========== TEE COMMANDS =========="
+
+
+# Display and save output
+
+echo "Linux Data Engineering" | tee output/message.txt
+
+
+
+# Append output
+
+echo "Bash Scripting" | tee -a output/message.txt
+
+
+
+# Save grep output and display
+
+grep HR data/employees.csv | tee output/hr_employees.csv
+
+
+
+# Save IT employees
+
+grep IT data/employees.csv | tee output/it_employees.csv
+
+
+
+############################################################
+# 8. TR COMMAND
+############################################################
+
+echo "========== TR COMMANDS =========="
+
+
+# Convert lowercase to uppercase
+
+echo "data engineering" | tr 'a-z' 'A-Z'
+
+
+
+# Convert uppercase to lowercase
+
+echo "LINUX" | tr 'A-Z' 'a-z'
+
+
+
+# Replace spaces
+
+echo "Hello Linux" | tr ' ' '_'
+
+
+# Remove numbers
+
+echo "abc123xyz" | tr -d '0-9'
+
+
+# Remove extra spaces
+
+echo "Hello     Linux" | tr -s ' '
+
+
+
+# Replace CSV delimiter
+
+echo "Alice,IT,75000" | tr ',' '|'
+
+
+
+
+############################################################
+# 9. PASTE COMMAND
+############################################################
+
+echo "========== PASTE COMMANDS =========="
+
+
+# Combine two files
+
+paste data/customer_names.txt data/customer_emails.txt
+
+
+
+# Combine with comma delimiter
+
+paste -d',' data/customer_names.txt data/customer_emails.txt
+
+
+
+# Combine multiple columns
+
+paste -d',' \
+data/customer_names.txt \
+data/customer_departments.txt \
+data/customer_salary.txt
+
+
+
+# Combine lines horizontally
+
+paste -s data/names.txt
+
+
+
+
+############################################################
+# 10. XARGS COMMAND
+############################################################
+
+echo "========== XARGS COMMANDS =========="
+
+
+# Pass output as argument
+
+echo "file.txt" | xargs ls -l
+
+
+
+# Find CSV files and count lines
+
+find data -name "*.csv" | xargs wc -l
+
+
+
+# One argument at a time
+
+echo "a b c" | xargs -n 1 echo
+
+
+
+# Three arguments together
+
+echo "a b c" | xargs -n 3 echo
+
+
+
+
+############################################################
+# 11. COMPLETE DATA ENGINEERING PIPELINES
+############################################################
+
+echo "========== ETL PIPELINES =========="
+
+
+# Find ERROR logs
+# Sort them
+# Count duplicates
+# Save output
+
+grep ERROR data/app.log \
+| sort \
+| uniq -c \
+| tee output/error_summary.txt
+
+
+
+# Find CSV files and process automatically
+
+find data -name "*.csv" | xargs wc -l
+
+
+
+############################################################
+# END OF DAY-02 COMMANDS
+############################################################
