@@ -1,0 +1,63 @@
+#!/usr/bin/env bash
+
+# =====================================================
+# Month 1 - Day 1
+# Linux Basics for Data Engineering
+# Commands Practiced
+# =====================================================
+
+# Show file contents
+cat data/employees.csv
+cat data/sales.csv
+
+# Show first lines
+head data/employees.csv
+head -1 data/employees.csv
+head -3 data/employees.csv
+
+# Show last lines
+tail data/employees.csv
+tail -1 data/employees.csv
+tail -2 data/employees.csv
+
+# Skip header
+tail -n +2 data/employees.csv
+tail -n +2 data/sales.csv
+
+# Count lines
+wc -l data/employees.csv
+wc -l data/sales.csv
+
+# Count words
+wc -w data/employees.csv
+
+# Count bytes
+wc -c data/employees.csv
+
+# Search
+grep IT data/employees.csv
+grep Finance data/employees.csv
+grep Marketing data/employees.csv
+grep 82000 data/employees.csv
+grep Laptop data/sales.csv
+
+# Count matches
+grep -c IT data/employees.csv
+grep -c Laptop data/sales.csv
+
+# Show line numbers
+grep -n IT data/employees.csv
+grep -n Laptop data/sales.csv
+
+# Save output
+grep IT data/employees.csv > output/it.csv
+
+# Append output
+grep HR data/employees.csv >> output/it.csv
+
+# Verify file
+cat output/it.csv
+
+# Pipe examples
+tail -n +2 data/employees.csv | wc -l
+tail -n +2 data/employees.csv | grep IT

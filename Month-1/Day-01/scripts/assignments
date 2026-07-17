@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+
+# =====================================================
+# Month 1 Day 1 Assignments
+# Solve these yourself before checking solutions.
+# =====================================================
+
+# 1. Display the complete employee file.
+
+# 2. Display the complete sales file.
+
+# 3. Display the first 3 lines of employees.csv.
+
+# 4. Display the last 2 lines of employees.csv.
+
+# 5. Display only the header.
+
+# 6. Display only the last employee.
+
+# 7. Skip the header.
+
+# 8. Count total lines.
+
+# 9. Count employees excluding the header.
+
+# 10. Find all IT employees.
+
+# 11. Count IT employees.
+
+# 12. Find the Finance employee.
+
+# 13. Find the Marketing employee.
+
+# 14. Search for salary 82000.
+
+# 15. Count Laptop sales.
+
+# 16. Show Laptop sales.
+
+# 17. Show Laptop sales with line numbers.
+
+# 18. Save IT employees into output/it.csv.
+
+# 19. Append HR employees to output/it.csv.
+
+# 20. Verify output/it.csv.
+
+# 21. Display employee names without the header.
+
+# 22. Display salaries without the header.
+
+# 23. Display employee ID and department without the header.
+
+# 24. Display product names without the header.
+
+# 25. Display sales date and amount without the header.

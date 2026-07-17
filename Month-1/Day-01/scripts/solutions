@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+
+# =====================================================
+# Month 1 Day 1 Assignment Solutions
+# =====================================================
+
+# 1
+cat data/employees.csv
+
+# 2
+cat data/sales.csv
+
+# 3
+head -3 data/employees.csv
+
+# 4
+tail -2 data/employees.csv
+
+# 5
+head -1 data/employees.csv
+
+# 6
+tail -1 data/employees.csv
+
+# 7
+tail -n +2 data/employees.csv
+
+# 8
+wc -l data/employees.csv
+
+# 9
+tail -n +2 data/employees.csv | wc -l
+
+# 10
+grep IT data/employees.csv
+
+# 11
+grep -c IT data/employees.csv
+
+# 12
+grep Finance data/employees.csv
+
+# 13
+grep Marketing data/employees.csv
+
+# 14
+grep 82000 data/employees.csv
+
+# 15
+grep -c Laptop data/sales.csv
+
+# 16
+grep Laptop data/sales.csv
+
+# 17
+grep -n Laptop data/sales.csv
+
+# 18
+grep IT data/employees.csv > output/it.csv
+
+# 19
+grep HR data/employees.csv >> output/it.csv
+
+# 20
+cat output/it.csv
+
+# 21
+tail -n +2 data/employees.csv | cut -d',' -f2
+
+# 22
+tail -n +2 data/employees.csv | cut -d',' -f4
+
+# 23
+tail -n +2 data/employees.csv | cut -d',' -f1,3
+
+# 24
+tail -n +2 data/sales.csv | cut -d',' -f2
+
+# 25
+tail -n +2 data/sales.csv | cut -d',' -f1,3
